@@ -1,0 +1,13 @@
+.git
+.github
+.vscode
+__pycache__
+*.pyc
+*.pyo
+tests/
+lab/
+scripts/
+task-notes/
+requirements-dev.txt
+pytest.ini
+docker-compose.yml
