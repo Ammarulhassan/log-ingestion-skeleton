@@ -3,7 +3,7 @@
 Lightweight, automated system that reads transaction logs, applies JSON detection rules, raises alerts
 (dashboard + email/webhook) and ships with an incident runbook.
 
-- **Live demo:** `https://roshan-monitor-app.onrender.com`
+- **Live demo:** `https://roshan-monitor-v2.onrender.com`
 - **Runbook (PDF):** [docs/runbook.pdf](docs/runbook.pdf) - also served at `/runbook` on the live site
 - **Demo video:** `<YouTube link>`
 
@@ -101,7 +101,7 @@ Test: set the variables, run `python -m app.ingest logs/attack.log --rules rules
 1. Push this repo to GitHub.
 2. Render dashboard -> **New** -> **Web Service** -> select the repo, Runtime: Docker, plan *Free*.
 3. Add env vars: `MODE=web`, `PORT=8000`. Optionally add `SMTP_USER`, `SMTP_PASS`, `SMTP_HOST` for email alerts.
-4. Open `https://roshan-monitor-app.onrender.com` - you should see alerts, the log viewer and the runbook link. `/healthz` returns `{"status":"ok"}`.
+4. Open `https://roshan-monitor-v2.onrender.com` - you should see alerts, the log viewer and the runbook link. `/healthz` returns `{"status":"ok"}`.
 5. CI/CD: Render auto-deploys on every push to `main`. Optionally add the service's *Deploy Hook* URL as GitHub secret
    `RENDER_DEPLOY_HOOK` so the workflow triggers the deploy only after tests pass.
 
