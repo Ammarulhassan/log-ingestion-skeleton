@@ -4,9 +4,14 @@ services:
     build: {context: ., dockerfile: lab/vuln_app/Dockerfile}
     ports: ["127.0.0.1:5000:5000"]   # bound to localhost only
     volumes: ["./logs/lab:/logs"]
+    healthcheck:                 # wait until the app answers before attacking
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 2s
+      retries: 15
   attacker:                      # fires brute-force + SQLi payloads at vuln-app
     build: {context: ., dockerfile: lab/attacker/Dockerfile}
-    depends_on: [vuln-app]
+    depends_on:
+      vuln-app: {condition: service_healthy}
     environment: {TARGET_URL: "http://vuln-app:5000"}
     restart: "no"
   ingest:                        # our pipeline tails the app log and prints alerts
