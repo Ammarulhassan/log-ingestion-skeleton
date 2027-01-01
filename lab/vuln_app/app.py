@@ -17,7 +17,7 @@ _counter = {"n": 0}
 
 
 def db():
-        conn = sqlite3.connect(":memory:", check_same_thread=False)
+           conn = sqlite3.connect(":memory:", check_same_thread=False)
     conn.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT, password TEXT)")
     conn.execute("INSERT INTO users (username, password) VALUES ('admin', 's3cret-admin-pw'), ('officer1', 'loanpass')")
     return conn
