@@ -5,7 +5,6 @@ __pycache__
 *.pyc
 *.pyo
 tests/
-lab/
 scripts/
 task-notes/
 requirements-dev.txt
